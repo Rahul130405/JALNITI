@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="auth_title">Authentication - JALNITI AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="auth-page-container">
+        <div class="auth-image-section"></div>
+        <div class="auth-form-section">
+            <div class="language-selector">
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="pa">ਪੰਜਾਬੀ</option>
+                </select>
+            </div>
+            <div class="auth-form-content">
+                <h2 data-i18n="auth_heading">Login to Jalniti AI</h2>
+                <div id="email-input-section">
+                    <form id="email-form" action="{{ url_for('auth') }}" method="post">
+                        <div class="form-group">
+                            <label for="email" data-i18n="email_label">Email:</label>
+                            <input type="email" name="email" placeholder="" required>
+                        </div>
+                        <button type="submit" class="btn" data-i18n="send_otp_button">Send OTP</button>
+                    </form>
+                </div>
+                <div id="otp-input-section" style="display: none;">
+                    <form id="otp-form" action="{{ url_for('verify') }}" method="post">
+                        <p data-i18n="otp_sent_message">An OTP has been sent to your email. Please enter it below.</p>
+                        <div class="form-group">
+                            <label for="otp" data-i18n="otp_label">OTP:</label>
+                            <input type="text" name="otp" placeholder="" required>
+                        </div>
+                        <button type="submit" class="btn" data-i18n="verify_otp_button">Verify OTP</button>
+                        <p><a href="#" id="resend-otp-link" data-i18n="resend_otp_link">Resend OTP</a></p>
+                    </form>
+                </div>
+                <button onclick="window.location.href='{{ url_for('guest_login') }}'" class="btn btn-guest" data-i18n="guest_login_button">Continue as Guest</button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const languageSelect = document.getElementById('language-select');
+            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+            languageSelect.value = savedLang;
+            setLanguage(savedLang);
+
+            languageSelect.addEventListener('change', (event) => {
+                setLanguage(event.target.value);
+            });
+        });
+    </script>
+</body>
+</html>

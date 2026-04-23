@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Explorer - JALNITI AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+    <div class="wrapper">
+        {% include '_sidebar.html' %}
+        <div class="main-panel">
+            <main class="main-content">
+                <div class="grid-container">
+                    <div class="grid-item">
+                        <h3 data-i18n="dataExplorerForResearchers"></h3>
+                        <p data-i18n="dataExplorerWelcome"></p>
+                        <h4><span data-i18n="keyFeatures"></span></h4>
+                        <ul>
+                            <li><strong><span data-i18n="advancedFilters"></span></strong> <span data-i18n="advancedFiltersDesc"></span></li>
+                            <li><strong><span data-i18n="dataVisualization"></span></strong> <span data-i18n="dataVisualizationDesc"></span></li>
+                            <li><strong><span data-i18n="comparativeAnalysis"></span></strong> <span data-i18n="comparativeAnalysisDesc"></span></li>
+                            <li><strong><span data-i18n="exportOptions"></span></strong> <span data-i18n="exportOptionsDesc"></span></li>
+                            <li><strong><span data-i18n="sourceData"></span></strong> <span data-i18n="sourceDataDesc"></span></li>
+                        </ul>
+
+                        <h4><span data-i18n="dataSourcesAndMethodologies"></span></h4>
+                        <p><span data-i18n="cgwbIntro"></span></p>
+                        <ul>
+                            <li><strong><span data-i18n="cgwbDataCollection"></span></strong> <span data-i18n="cgwbDataCollectionDesc"></span></li>
+                            <li><strong><span data-i18n="ingresIntro"></span></strong> <span data-i18n="ingresIntroDesc"></span></li>
+                            <li><strong><span data-i18n="ingresDataIntegration"></span></strong> <span data-i18n="ingresDataIntegrationDesc"></span></li>
+                            <li><strong><span data-i18n="dataQualityAndValidation"></span></strong> <span data-i18n="dataQualityAndValidationDesc"></span></li>
+                        </ul>
+
+                        <p><em>(<span data-i18n="notePlaceholder"></span>)</em></p>
+                        <!-- Data Explorer interactive elements will go here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <h1>{{ _('welcome') }}</h1>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li><a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}"><i class="fas fa-tachometer-alt"></i> {{ _('dashboard') }}</a></li>
+        <li><a href="{{ url_for('data_explorer') }}" class="{% if request.endpoint == 'data_explorer' %}active{% endif %}"><i class="fas fa-chart-bar"></i> {{ _('dataExplorer') }}</a></li>
+        <li><a href="{{ url_for('educational_mode') }}" class="{% if request.endpoint == 'educational_mode' %}active{% endif %}"><i class="fas fa-graduation-cap"></i> {{ _('educationalMode') }}</a></li>
+        <li><a href="{{ url_for('index') }}" class="btn-sidebar"><i class="fas fa-sign-out-alt"></i> {{ _('logout') }}</a></li>
+    </ul>
+</div>

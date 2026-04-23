@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="welcome_title">Welcome to Jalniti AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="welcome-page">
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 data-i18n="welcome_heading">Empowering Farmers with AI</h1>
+            <p data-i18n="welcome_message">Jalniti AI is your intelligent assistant for modern agriculture. Get insights, optimize yields, and connect with a community of progressive farmers.</p>
+            <div class="example-questions">
+                <small data-i18n="example_questions_text">Try asking: ‘What crop should I grow this month?’ or ‘Will it rain tomorrow?’</small>
+            </div>
+            <a href="{{ url_for('auth') }}" class="btn" data-i18n="get_started_button">Get Started</a>
+        </div>
+    </div>
+    <div class="language-selector">
+        <select id="language-select">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+        </select>
+    </div>
+    <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const languageSelect = document.getElementById('language-select');
+            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+            languageSelect.value = savedLang;
+            setLanguage(savedLang);
+
+            languageSelect.addEventListener('change', (event) => {
+                setLanguage(event.target.value);
+            });
+        });
+    </script>
+</body>
+</html>

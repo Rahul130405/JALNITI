@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Mode - JALNITI AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+    <div class="wrapper">
+        {% include '_sidebar.html' %}
+        <div class="main-panel">
+            <main class="main-content">
+                <div class="grid-container">
+                    <div class="grid-item">
+                        <h3>{{ _('educationalModeTitle') }}</h3>
+                        <p>{{ _('educationalModeWelcome') }}</p>
+                        <h4>{{ _('learningModules') }}</h4>
+                        <ul>
+                            <li><strong><span data-i18n="understandingAquifers"></span></strong> <span><span data-i18n="understandingAquifersDesc"></span></span></li>
+                            <li><strong><span data-i18n="groundwaterRecharge"></span></strong> <span><span data-i18n="groundwaterRechargeDesc"></span></span></li>
+                            <li><strong><span data-i18n="waterConservation"></span></strong> <span><span data-i18n="waterConservationDesc"></span></span></li>
+                            <li><strong><span data-i18n="groundwaterQuality"></span></strong> <span><span data-i18n="groundwaterQualityDesc"></span></span></li>
+                        </ul>
+                        <h4 class="interactiveFeatures"><span data-i18n="interactiveFeatures"></span></h4>
+                        <ul>
+                            <li><strong><span data-i18n="gamifiedQuizzes"></span></strong> <span><span data-i18n="gamifiedQuizzesDesc"></span></span></li>
+                            <li><strong><span data-i18n="practicalTips"></span></strong> <span><span data-i18n="practicalTipsDesc"></span></span></li>
+                            <li><strong><span data-i18n="caseStudies"></span></strong> <span><span data-i18n="caseStudiesDesc"></span></span></li>
+                        </ul>
+
+                        <h4><span data-i18n="advancedTopics"></span></h4>
+                        <ul>
+                            <li><strong><span data-i18n="groundwaterModeling"></span></strong> <span><span data-i18n="groundwaterModelingDesc"></span></span></li>
+                            <li><strong><span data-i18n="isotopeHydrology"></span></strong> <span><span data-i18n="isotopeHydrologyDesc"></span></span></li>
+                            <li><strong><span data-i18n="managedAquiferRecharge"></span></strong> <span><span data-i18n="managedAquiferRechargeDesc"></span></span></li>
+                        </ul>
+
+                        <h4><span data-i18n="glossary"></span></h4>
+                        <ul>
+                            <li><strong><span data-i18n="aquiferTerm"></span></strong> <span><span data-i18n="aquiferTermDesc"></span></span></li>
+                            <li><strong><span data-i18n="waterTableTerm"></span></strong> <span><span data-i18n="waterTableTermDesc"></span></span></li>
+                            <li><strong><span data-i18n="permeabilityTerm"></span></strong> <span><span data-i18n="permeabilityTermDesc"></span></span></li>
+                            <li><strong><span data-i18n="porosityTerm"></span></strong> <span><span data-i18n="porosityTermDesc"></span></span></li>
+                            <li><strong><span data-i18n="artesianWellTerm"></span></strong> <span><span data-i18n="artesianWellTermDesc"></span></span></li>
+                        </ul>
+
+                        <h4><span data-i18n="cgwbAndIngresInDepth"></span></h4>
+                        <p><span data-i18n="cgwbAndIngresIntro"></span></p>
+                        <ul>
+                            <li><strong><span data-i18n="cgwbRole"></span></strong> <span data-i18n="cgwbRoleDesc"></span></li>
+                            <li><strong><span data-i18n="ingresEducationalValue"></span></strong> <span data-i18n="ingresEducationalValueDesc"></span></li>
+                            <li><strong><span data-i18n="dataToKnowledge"></span></strong> <span data-i18n="dataToKnowledgeDesc"></span></li>
+                        </ul>
+
+                        <p><em>(<span data-i18n="notePlaceholder"></span>)</em></p>
+                        <!-- Educational Mode interactive elements will go here -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body></html>
